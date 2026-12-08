@@ -3469,14 +3469,19 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
         styles_layout.addWidget(self.border_checkbox)
-        styles_layout.addSpacing(8)
-
-        self.header_color_btn = SecondaryButton("Цвет шапки")
-        self.header_color_btn.clicked.connect(self._select_header_color)
-        styles_layout.addWidget(self.header_color_btn)
 
         styles_layout.addStretch()
-        layout.addLayout(styles_layout, 3, 0, 1, 5)
+        # Кнопка в отдельной ячейке сетки (3,3), чтобы её правый край совпадал
+        # с правым краем кнопки "Настроить..." из той же колонки.
+        layout.addLayout(styles_layout, 3, 0, 1, 4)
+        self.header_color_btn = SecondaryButton("Цвет шапки")
+        self.header_color_btn.clicked.connect(self._select_header_color)
+        layout.addWidget(
+            self.header_color_btn,
+            3,
+            3,
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+        )
 
         return widget
 
